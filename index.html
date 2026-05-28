@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fish Tank</title>
+    <style>
+        body {
+            background-color: #000000; /* 纯黑色背景 */
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .image-container {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .img-wrapper {
+            flex: 1; /* 电脑端平分宽度，五张图即每张20% */
+            line-height: 0;
+        }
+        .img-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 0;
+        }
+
+        /* 文本框样式 */
+        .content-box {
+            width: 90%;
+            max-width: 800px;
+            margin: 30px auto 60px; /* 图片下方空 30px，居中 */
+            background-color: #000000;
+            padding: 40px;
+            color: #ffffff;
+            font-family: SimHei, sans-serif;
+            position: relative;
+            line-height: 1.8;
+            text-align: center; /* 文字居中 */
+            font-size: 1.15rem; /* 放大一个字号 (默认约 1rem) */
+        }
+
+        /* 左右外发光效果 - 大幅增强亮度 */
+        .content-box::before,
+        .content-box::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            bottom: 10px;
+            width: 2px; /* 稍微加粗中心发光线 */
+            background-color: rgba(255, 255, 255, 0.8); /* 极高亮中心线 */
+            pointer-events: none;
+        }
+
+        .content-box::before {
+            left: 0;
+            /* 增强型多层发光叠加 */
+            box-shadow: 
+                -2px 0 10px 2px rgba(255, 255, 255, 0.9),  /* 核心强光 */
+                -10px 0 30px 5px rgba(255, 255, 255, 0.6), /* 中层扩散 */
+                -40px 0 80px 10px rgba(255, 255, 255, 0.3), /* 远端余晖 */
+                -100px 0 180px 20px rgba(255, 255, 255, 0.1); /* 超远端氛围 */
+        }
+
+        .content-box::after {
+            right: 0;
+            /* 增强型多层发光叠加 */
+            box-shadow: 
+                2px 0 10px 2px rgba(255, 255, 255, 0.9),
+                10px 0 30px 5px rgba(255, 255, 255, 0.6),
+                40px 0 80px 10px rgba(255, 255, 255, 0.3),
+                100px 0 180px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        /* 手机端适配 */
+        @media (max-width: 767px) {
+            .image-container {
+                flex-direction: column;
+            }
+            .img-wrapper {
+                width: 100%;
+                overflow: hidden;
+                line-height: 0;
+            }
+            .img-wrapper img {
+                width: 100%;
+                height: auto;
+                margin-top: -250px; /* 向上偏移 250px 裁剪掉顶部 */
+                margin-bottom: -250px; /* 向下偏移 250px 裁剪掉底部 */
+                object-fit: contain;
+                display: block;
+            }
+            .content-box {
+                 padding: 25px;
+             }
+            .content-box::before,
+            .content-box::after {
+                top: 15px;
+                bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="image-container">
+        <div class="img-wrapper"><img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEUpipqF8dMKX2U7il-EqOJ0gRvu2K0xgACHSQAAqpNuFQozBIB8NDJcjsE.jpg" alt="Image 1"></div>
+        <div class="img-wrapper"><img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEUpjFqF8fvjaZQfQ5u9nfjiWoYXg2iqwACJiQAAqpNuFRLWKYPHhhobDsE.jpg" alt="Image 2"></div>
+        <div class="img-wrapper"><img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEUpjNqF8gJKCeDjAkDalQ-PlL0kMG6SgACKCQAAqpNuFT0zVgVnjQiqTsE.jpg" alt="Image 3"></div>
+        <div class="img-wrapper"><img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEUpjRqF8gdLRs0rkUBe5uaD809jubDuAACKSQAAqpNuFQut6exZn-1eDsE.jpg" alt="Image 4"></div>
+        <div class="img-wrapper"><img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEUpjVqF8gu7GM1rWLDm8KikbBBXLZjdgACKyQAAqpNuFSG0YDdCibARDsE.jpg" alt="Image 5"></div>
+    </div>
+
+    <div class="content-box">
+        <p>舍弃繁复造景，不刻意雕琢山水轮廓，这一方玻璃天地，只为水中生灵而存在</p>
+        <p>没有层层叠叠的石木骨架，没有密匝丛生的水草装点，只留开阔水域，任群鱼自在游弋</p>
+    </div>
+</body>
+</html>
